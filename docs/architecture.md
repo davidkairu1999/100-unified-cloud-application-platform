@@ -18,14 +18,22 @@ Each service binds IPv4 127.0.0.1 with OS-assigned port zero and receives an eph
 
 ## Transitions and recovery
 
-A file lock excludes another controller. A reentrant lock serializes transitions, routes and observations within the process. The SQLite journal stores a generation, desired running flag, verified version/configuration and one prior target per app. Up to 256 persistent plans have immutable target columns and mutable operation state. The integer plan ID doubles as a retry key for confirmation. A second preview creates a distinct request. Every successful transition advances the generation. An obsolete preview becomes stale.
+A file lock excludes another controller. A reentrant lock serializes transitions, routes and observations within the process. The SQLite journal stores a generation, desired running flag, verified version/configuration and one prior target per app. Each plan has immutable target columns and mutable operation state. The integer plan ID doubles as a retry key for confirmation. Every successful transition advances the generation. An obsolete preview becomes stale.
 
-1. Preview records the resolved target and digest without launching anything. Confirm explicitly journals applying before touching the runtime.
+1. Preview records the resolved target and digest without launching anything. For a launch, confirmation commits the applying state before touching the runtime.
 2. A candidate has eight seconds to return its endpoint. Verify both health and the application response. A failed check closes the candidate, records an incident and retains the existing route.
 3. Commit the new target and receipt together, change the live handle while still holding the lock, then close the replaced process. A stop commits an off target. A rollback previews the prior successful version **and** its configuration, then uses normal validation again.
 4. After controller loss, an applying plan becomes uncertain. Inspect history before issuing another plan. Reconciliation creates fresh processes only for committed running targets. It never trusts a stored PID. On a failed restart it retains desired state and reports an unavailable route. It does not keep retrying in the background.
 
 SQLite and a live OS process cannot commit atomically together. Loss after the durable commit but before routing may briefly interrupt access. This laboratory has a single host and no distributed consensus, remote control, cloud credentials, zero-downtime guarantee or hostile-tenant sandbox.
+
+## Stopping a service safely
+
+A stop targets the current running generation. Its preview displays the digest from that generation's committed receipt. It can therefore turn off a desired target even when the manifest has disappeared, the bytes are damaged or reconciliation could not start a process. Starting, promoting or rolling back still requires successful artifact verification.
+
+Confirmation commits the off target and the stop receipt in one SQLite transaction before closing the owned child. An interruption inside that transaction preserves the preview for another confirmation. A committed stop remains off across controller restarts.
+
+Ordinary previews stop at 256 plans. Four additional slots are reserved for shutdown. At capacity, a repeated stop preview returns the pending stop for the same application and generation. Each of the two applications may need one stop for its current generation and one more if an already previewed deployment wins the race. That deployment invalidates every competing preview for the previous generation. The ledger therefore stays bounded at 260 plans without blocking shutdown.
 
 ## Commands and observations
 

@@ -57,6 +57,8 @@ def run(root):
         checks[name] = True
 
     scratch = root / ".scratch"
+    if scratch.resolve() != scratch.absolute() or scratch.is_symlink():
+        raise ValueError("redirected demo workspace")
     scratch.mkdir(exist_ok=True)
     with tempfile.TemporaryDirectory(dir=scratch, prefix="platform-") as directory:
         with session(directory, sessions) as call:

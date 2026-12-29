@@ -20,10 +20,10 @@ Tests exercise all four artifacts, competing confirmations, stale plans, real pr
 
 The full quality runner passed Ruff lint and format, pytest, dependency consistency, hash-locked dependency audit, source/wheel builds, and a clean installed-wheel real runtime demonstration.
 
-- Tests: 47 collected, 0 failures, 0 errors, 0 skipped.
-- Statements: 514/573 (89.70%).
-- Branches: 156/192 (81.25%).
-- Combined coverage: 87.58%.
+- Tests: 57 collected, 0 failures, 0 errors, 0 skipped.
+- Statements: 533/594 (89.73%).
+- Branches: 169/206 (82.04%).
+- Combined coverage: 87.75%.
 - Dependency audit: 47 distributions, 0 known findings at audit time.
 - Direct actual runtime: PASS; 11 named scenario checks, reported separately from pytest cases.
 - Clean installed wheel: real network/process demonstration passed from outside the source tree; temporary environment removed.

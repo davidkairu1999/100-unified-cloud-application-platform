@@ -21,33 +21,33 @@
     "all_owned_services_reaped": true,
     "temporary_control_data_removed": true
   },
-  "observed_seconds": 0.940082082990557,
+  "observed_seconds": 1.113783833105117,
   "sessions": [
     {
       "children": [
-        62735,
-        62736,
-        62737,
-        62738,
-        62739
+        65130,
+        65131,
+        65132,
+        65133,
+        65134
       ],
       "reaped": true,
-      "controller": 62734
+      "controller": 65129
     },
     {
       "children": [
-        62741,
-        62742
+        65137,
+        65139
       ],
       "reaped": true,
-      "controller": 62740
+      "controller": 65135
     }
   ],
   "first_routes": [
     {
       "app": "catalog",
       "version": 1,
-      "pid": 62735,
+      "pid": 65130,
       "sha256": "23ecb073f7c85b9357e608dfef939f23dc5298e1ec28f5688b310d683cd2b30b",
       "items": [
         "marker",
@@ -57,7 +57,7 @@
     {
       "app": "forecast",
       "version": 1,
-      "pid": 62736,
+      "pid": 65131,
       "sha256": "02cb757559ad8a8898901c644188f040b0b5e1c6e634a4cd6b76709978be4056",
       "outlook": [
         "clear"
@@ -67,7 +67,7 @@
   "promotion": {
     "app": "catalog",
     "version": 2,
-    "pid": 62737,
+    "pid": 65132,
     "sha256": "cf992e1a5367917786e29960e3104e6f2062c1cb59d8f11e0fe2b90996729667",
     "items": [
       "marker",
@@ -79,7 +79,7 @@
     {
       "app": "catalog",
       "version": 1,
-      "pid": 62741,
+      "pid": 65137,
       "sha256": "23ecb073f7c85b9357e608dfef939f23dc5298e1ec28f5688b310d683cd2b30b",
       "items": [
         "marker",
@@ -89,7 +89,7 @@
     {
       "app": "forecast",
       "version": 1,
-      "pid": 62742,
+      "pid": 65139,
       "sha256": "02cb757559ad8a8898901c644188f040b0b5e1c6e634a4cd6b76709978be4056",
       "outlook": [
         "clear"
@@ -97,14 +97,14 @@
     }
   ],
   "latency_ms": [
-    0.001416,
-    10.814542,
-    10.646167,
-    9.504209,
-    8.868375,
-    16.129834,
-    11.489167,
-    9.347292
+    0.001292,
+    10.224958,
+    10.120917,
+    10.099,
+    10.222584,
+    25.738792,
+    35.770417,
+    9.452041
   ],
   "final": {
     "apps": {
@@ -149,7 +149,7 @@
         "fault": 0,
         "state": "committed",
         "reason": "stop v1",
-        "created": "2026-12-29 02:34:13"
+        "created": "2026-12-29 02:39:38"
       },
       {
         "id": 6,
@@ -162,7 +162,7 @@
         "fault": 0,
         "state": "committed",
         "reason": "stop v1",
-        "created": "2026-12-29 02:34:13"
+        "created": "2026-12-29 02:39:38"
       },
       {
         "id": 5,
@@ -175,7 +175,7 @@
         "fault": 0,
         "state": "committed",
         "reason": "rollback v1",
-        "created": "2026-12-29 02:34:12"
+        "created": "2026-12-29 02:39:38"
       },
       {
         "id": 4,
@@ -188,7 +188,7 @@
         "fault": 1,
         "state": "rejected",
         "reason": "candidate integrity or readiness failed",
-        "created": "2026-12-29 02:34:12"
+        "created": "2026-12-29 02:39:38"
       },
       {
         "id": 3,
@@ -201,7 +201,7 @@
         "fault": 0,
         "state": "committed",
         "reason": "deploy v2",
-        "created": "2026-12-29 02:34:12"
+        "created": "2026-12-29 02:39:38"
       },
       {
         "id": 2,
@@ -214,7 +214,7 @@
         "fault": 0,
         "state": "committed",
         "reason": "deploy v1",
-        "created": "2026-12-29 02:34:12"
+        "created": "2026-12-29 02:39:37"
       },
       {
         "id": 1,
@@ -227,13 +227,13 @@
         "fault": 0,
         "state": "committed",
         "reason": "deploy v1",
-        "created": "2026-12-29 02:34:12"
+        "created": "2026-12-29 02:39:37"
       }
     ],
     "log": [
       {
         "id": 56,
-        "stamp": "2026-12-29 02:34:13",
+        "stamp": "2026-12-29 02:39:38",
         "app": "forecast",
         "kind": "health",
         "detail": "stopped",
@@ -241,7 +241,7 @@
       },
       {
         "id": 55,
-        "stamp": "2026-12-29 02:34:13",
+        "stamp": "2026-12-29 02:39:38",
         "app": "catalog",
         "kind": "health",
         "detail": "stopped",
@@ -249,7 +249,7 @@
       },
       {
         "id": 54,
-        "stamp": "2026-12-29 02:34:13",
+        "stamp": "2026-12-29 02:39:38",
         "app": "catalog",
         "kind": "incident",
         "detail": "request unavailable",
@@ -257,15 +257,15 @@
       },
       {
         "id": 53,
-        "stamp": "2026-12-29 02:34:13",
+        "stamp": "2026-12-29 02:39:38",
         "app": "catalog",
         "kind": "request",
         "detail": "failed",
-        "ms": 0.001416
+        "ms": 0.001292
       },
       {
         "id": 52,
-        "stamp": "2026-12-29 02:34:13",
+        "stamp": "2026-12-29 02:39:38",
         "app": "forecast",
         "kind": "operation",
         "detail": "7 committed stop v1",
@@ -273,7 +273,7 @@
       },
       {
         "id": 51,
-        "stamp": "2026-12-29 02:34:13",
+        "stamp": "2026-12-29 02:39:38",
         "app": "forecast",
         "kind": "health",
         "detail": "stopped",
@@ -281,7 +281,7 @@
       },
       {
         "id": 50,
-        "stamp": "2026-12-29 02:34:13",
+        "stamp": "2026-12-29 02:39:38",
         "app": "forecast",
         "kind": "operation",
         "detail": "7 applying operator confirmed",
@@ -289,7 +289,7 @@
       },
       {
         "id": 49,
-        "stamp": "2026-12-29 02:34:13",
+        "stamp": "2026-12-29 02:39:38",
         "app": "forecast",
         "kind": "preview",
         "detail": "plan 7 for stop",
@@ -297,7 +297,7 @@
       },
       {
         "id": 48,
-        "stamp": "2026-12-29 02:34:13",
+        "stamp": "2026-12-29 02:39:38",
         "app": "catalog",
         "kind": "operation",
         "detail": "6 committed stop v1",
@@ -305,7 +305,7 @@
       },
       {
         "id": 47,
-        "stamp": "2026-12-29 02:34:13",
+        "stamp": "2026-12-29 02:39:38",
         "app": "catalog",
         "kind": "health",
         "detail": "stopped",
@@ -313,7 +313,7 @@
       },
       {
         "id": 46,
-        "stamp": "2026-12-29 02:34:13",
+        "stamp": "2026-12-29 02:39:38",
         "app": "catalog",
         "kind": "operation",
         "detail": "6 applying operator confirmed",
@@ -321,7 +321,7 @@
       },
       {
         "id": 45,
-        "stamp": "2026-12-29 02:34:13",
+        "stamp": "2026-12-29 02:39:38",
         "app": "catalog",
         "kind": "preview",
         "detail": "plan 6 for stop",
@@ -329,7 +329,7 @@
       },
       {
         "id": 44,
-        "stamp": "2026-12-29 02:34:13",
+        "stamp": "2026-12-29 02:39:38",
         "app": "forecast",
         "kind": "health",
         "detail": "healthy",
@@ -337,7 +337,7 @@
       },
       {
         "id": 43,
-        "stamp": "2026-12-29 02:34:13",
+        "stamp": "2026-12-29 02:39:38",
         "app": "catalog",
         "kind": "health",
         "detail": "healthy",
@@ -345,23 +345,23 @@
       },
       {
         "id": 42,
-        "stamp": "2026-12-29 02:34:13",
+        "stamp": "2026-12-29 02:39:38",
         "app": "forecast",
         "kind": "request",
         "detail": "ok",
-        "ms": 10.814542
+        "ms": 10.224958
       },
       {
         "id": 41,
-        "stamp": "2026-12-29 02:34:13",
+        "stamp": "2026-12-29 02:39:38",
         "app": "catalog",
         "kind": "request",
         "detail": "ok",
-        "ms": 10.646167
+        "ms": 10.120917
       },
       {
         "id": 40,
-        "stamp": "2026-12-29 02:34:13",
+        "stamp": "2026-12-29 02:39:38",
         "app": "forecast",
         "kind": "health",
         "detail": "healthy",
@@ -369,7 +369,7 @@
       },
       {
         "id": 39,
-        "stamp": "2026-12-29 02:34:13",
+        "stamp": "2026-12-29 02:39:38",
         "app": "catalog",
         "kind": "health",
         "detail": "healthy",
@@ -377,7 +377,7 @@
       },
       {
         "id": 38,
-        "stamp": "2026-12-29 02:34:13",
+        "stamp": "2026-12-29 02:39:38",
         "app": "forecast",
         "kind": "health",
         "detail": "restored verified target",
@@ -385,7 +385,7 @@
       },
       {
         "id": 37,
-        "stamp": "2026-12-29 02:34:13",
+        "stamp": "2026-12-29 02:39:38",
         "app": "catalog",
         "kind": "health",
         "detail": "restored verified target",
@@ -393,7 +393,7 @@
       },
       {
         "id": 36,
-        "stamp": "2026-12-29 02:34:13",
+        "stamp": "2026-12-29 02:39:38",
         "app": "forecast",
         "kind": "health",
         "detail": "healthy",
@@ -401,7 +401,7 @@
       },
       {
         "id": 35,
-        "stamp": "2026-12-29 02:34:13",
+        "stamp": "2026-12-29 02:39:38",
         "app": "catalog",
         "kind": "health",
         "detail": "healthy",
@@ -409,15 +409,15 @@
       },
       {
         "id": 34,
-        "stamp": "2026-12-29 02:34:13",
+        "stamp": "2026-12-29 02:39:38",
         "app": "catalog",
         "kind": "request",
         "detail": "ok",
-        "ms": 9.504209
+        "ms": 10.099
       },
       {
         "id": 33,
-        "stamp": "2026-12-29 02:34:13",
+        "stamp": "2026-12-29 02:39:38",
         "app": "catalog",
         "kind": "operation",
         "detail": "5 committed rollback v1",
@@ -425,7 +425,7 @@
       },
       {
         "id": 32,
-        "stamp": "2026-12-29 02:34:13",
+        "stamp": "2026-12-29 02:39:38",
         "app": "catalog",
         "kind": "health",
         "detail": "candidate verified",
@@ -433,7 +433,7 @@
       },
       {
         "id": 31,
-        "stamp": "2026-12-29 02:34:12",
+        "stamp": "2026-12-29 02:39:38",
         "app": "catalog",
         "kind": "operation",
         "detail": "5 applying operator confirmed",
@@ -441,7 +441,7 @@
       },
       {
         "id": 30,
-        "stamp": "2026-12-29 02:34:12",
+        "stamp": "2026-12-29 02:39:38",
         "app": "catalog",
         "kind": "preview",
         "detail": "plan 5 for rollback",
@@ -449,7 +449,7 @@
       },
       {
         "id": 29,
-        "stamp": "2026-12-29 02:34:12",
+        "stamp": "2026-12-29 02:39:38",
         "app": "forecast",
         "kind": "health",
         "detail": "healthy",
@@ -457,7 +457,7 @@
       },
       {
         "id": 28,
-        "stamp": "2026-12-29 02:34:12",
+        "stamp": "2026-12-29 02:39:38",
         "app": "catalog",
         "kind": "health",
         "detail": "healthy",
@@ -465,15 +465,15 @@
       },
       {
         "id": 27,
-        "stamp": "2026-12-29 02:34:12",
+        "stamp": "2026-12-29 02:39:38",
         "app": "catalog",
         "kind": "request",
         "detail": "ok",
-        "ms": 8.868375
+        "ms": 10.222584
       },
       {
         "id": 26,
-        "stamp": "2026-12-29 02:34:12",
+        "stamp": "2026-12-29 02:39:38",
         "app": "catalog",
         "kind": "incident",
         "detail": "candidate integrity or readiness failed",
@@ -481,7 +481,7 @@
       },
       {
         "id": 25,
-        "stamp": "2026-12-29 02:34:12",
+        "stamp": "2026-12-29 02:39:38",
         "app": "catalog",
         "kind": "operation",
         "detail": "4 rejected candidate integrity or readiness failed",
@@ -489,7 +489,7 @@
       },
       {
         "id": 24,
-        "stamp": "2026-12-29 02:34:12",
+        "stamp": "2026-12-29 02:39:38",
         "app": "catalog",
         "kind": "health",
         "detail": "candidate failed",
@@ -497,7 +497,7 @@
       },
       {
         "id": 23,
-        "stamp": "2026-12-29 02:34:12",
+        "stamp": "2026-12-29 02:39:38",
         "app": "catalog",
         "kind": "operation",
         "detail": "4 applying operator confirmed",
@@ -505,7 +505,7 @@
       },
       {
         "id": 22,
-        "stamp": "2026-12-29 02:34:12",
+        "stamp": "2026-12-29 02:39:38",
         "app": "catalog",
         "kind": "preview",
         "detail": "plan 4 for deploy",
@@ -513,15 +513,15 @@
       },
       {
         "id": 21,
-        "stamp": "2026-12-29 02:34:12",
+        "stamp": "2026-12-29 02:39:38",
         "app": "catalog",
         "kind": "request",
         "detail": "ok",
-        "ms": 16.129834
+        "ms": 25.738792
       },
       {
         "id": 20,
-        "stamp": "2026-12-29 02:34:12",
+        "stamp": "2026-12-29 02:39:38",
         "app": "catalog",
         "kind": "operation",
         "detail": "3 committed deploy v2",
@@ -529,7 +529,7 @@
       },
       {
         "id": 19,
-        "stamp": "2026-12-29 02:34:12",
+        "stamp": "2026-12-29 02:39:38",
         "app": "catalog",
         "kind": "health",
         "detail": "candidate verified",
@@ -537,7 +537,7 @@
       },
       {
         "id": 18,
-        "stamp": "2026-12-29 02:34:12",
+        "stamp": "2026-12-29 02:39:38",
         "app": "catalog",
         "kind": "operation",
         "detail": "3 applying operator confirmed",
@@ -545,7 +545,7 @@
       },
       {
         "id": 17,
-        "stamp": "2026-12-29 02:34:12",
+        "stamp": "2026-12-29 02:39:38",
         "app": "catalog",
         "kind": "preview",
         "detail": "plan 3 for deploy",
@@ -553,7 +553,7 @@
       },
       {
         "id": 16,
-        "stamp": "2026-12-29 02:34:12",
+        "stamp": "2026-12-29 02:39:38",
         "app": "forecast",
         "kind": "health",
         "detail": "healthy",
@@ -561,7 +561,7 @@
       },
       {
         "id": 15,
-        "stamp": "2026-12-29 02:34:12",
+        "stamp": "2026-12-29 02:39:38",
         "app": "catalog",
         "kind": "health",
         "detail": "healthy",
@@ -569,23 +569,23 @@
       },
       {
         "id": 14,
-        "stamp": "2026-12-29 02:34:12",
+        "stamp": "2026-12-29 02:39:38",
         "app": "forecast",
         "kind": "request",
         "detail": "ok",
-        "ms": 11.489167
+        "ms": 35.770417
       },
       {
         "id": 13,
-        "stamp": "2026-12-29 02:34:12",
+        "stamp": "2026-12-29 02:39:38",
         "app": "catalog",
         "kind": "request",
         "detail": "ok",
-        "ms": 9.347292
+        "ms": 9.452041
       },
       {
         "id": 12,
-        "stamp": "2026-12-29 02:34:12",
+        "stamp": "2026-12-29 02:39:38",
         "app": "forecast",
         "kind": "operation",
         "detail": "2 committed deploy v1",
@@ -593,7 +593,7 @@
       },
       {
         "id": 11,
-        "stamp": "2026-12-29 02:34:12",
+        "stamp": "2026-12-29 02:39:38",
         "app": "forecast",
         "kind": "health",
         "detail": "candidate verified",
@@ -601,7 +601,7 @@
       },
       {
         "id": 10,
-        "stamp": "2026-12-29 02:34:12",
+        "stamp": "2026-12-29 02:39:37",
         "app": "forecast",
         "kind": "operation",
         "detail": "2 applying operator confirmed",
@@ -609,7 +609,7 @@
       },
       {
         "id": 9,
-        "stamp": "2026-12-29 02:34:12",
+        "stamp": "2026-12-29 02:39:37",
         "app": "catalog",
         "kind": "operation",
         "detail": "1 committed deploy v1",
@@ -617,7 +617,7 @@
       },
       {
         "id": 8,
-        "stamp": "2026-12-29 02:34:12",
+        "stamp": "2026-12-29 02:39:37",
         "app": "catalog",
         "kind": "health",
         "detail": "candidate verified",
@@ -625,7 +625,7 @@
       },
       {
         "id": 7,
-        "stamp": "2026-12-29 02:34:12",
+        "stamp": "2026-12-29 02:39:37",
         "app": "catalog",
         "kind": "operation",
         "detail": "1 applying operator confirmed",
@@ -633,7 +633,7 @@
       },
       {
         "id": 6,
-        "stamp": "2026-12-29 02:34:12",
+        "stamp": "2026-12-29 02:39:37",
         "app": "forecast",
         "kind": "health",
         "detail": "stopped",
@@ -641,7 +641,7 @@
       },
       {
         "id": 5,
-        "stamp": "2026-12-29 02:34:12",
+        "stamp": "2026-12-29 02:39:37",
         "app": "catalog",
         "kind": "health",
         "detail": "stopped",
@@ -649,7 +649,7 @@
       },
       {
         "id": 4,
-        "stamp": "2026-12-29 02:34:12",
+        "stamp": "2026-12-29 02:39:37",
         "app": "forecast",
         "kind": "preview",
         "detail": "plan 2 for deploy",
@@ -657,7 +657,7 @@
       },
       {
         "id": 3,
-        "stamp": "2026-12-29 02:34:12",
+        "stamp": "2026-12-29 02:39:37",
         "app": "catalog",
         "kind": "preview",
         "detail": "plan 1 for deploy",
@@ -665,7 +665,7 @@
       },
       {
         "id": 2,
-        "stamp": "2026-12-29 02:34:12",
+        "stamp": "2026-12-29 02:39:37",
         "app": "forecast",
         "kind": "health",
         "detail": "stopped",
@@ -673,7 +673,7 @@
       },
       {
         "id": 1,
-        "stamp": "2026-12-29 02:34:12",
+        "stamp": "2026-12-29 02:39:37",
         "app": "catalog",
         "kind": "health",
         "detail": "stopped",

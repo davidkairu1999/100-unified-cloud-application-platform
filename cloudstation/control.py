@@ -9,6 +9,11 @@ from time import monotonic_ns
 from .catalog import APPS, PINS, artifact
 from .runtime import Service, Unavailable
 
+PLAN_CAPACITY = 256
+# At capacity each app has its current generation and at most one possible
+# successor from an existing preview. The first commit makes all its peers stale.
+MAX_PLANS = PLAN_CAPACITY + 2 * len(APPS)
+
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS apps(
  name TEXT PRIMARY KEY, version INTEGER, n INTEGER, prior INTEGER, prior_n INTEGER,
@@ -89,7 +94,7 @@ class Platform:
         return dict(self.db.execute("SELECT * FROM apps WHERE name=?", (name,)).fetchone())
 
     def _plan(self, pid):
-        if type(pid) is not int or not 1 <= pid <= 256:
+        if type(pid) is not int or not 1 <= pid <= MAX_PLANS:
             raise ValueError("invalid plan")
         row = self.db.execute("SELECT * FROM plans WHERE id=?", (pid,)).fetchone()
         if not row:
@@ -110,13 +115,36 @@ class Platform:
                     version, limit = current["prior"], current["prior_n"]
                 else:
                     version, limit = current["version"], current["n"]
-            asset = artifact(app, version)
-            if self.db.execute("SELECT COUNT(*) FROM plans").fetchone()[0] >= 256:
+            count = self.db.execute("SELECT COUNT(*) FROM plans").fetchone()[0]
+            if action == "stop":
+                if not current["running"]:
+                    raise ValueError("application is already stopped")
+                if count >= PLAN_CAPACITY:
+                    pending = self.db.execute(
+                        "SELECT id FROM plans WHERE app=? AND generation=? "
+                        "AND action='stop' AND state='preview' ORDER BY id LIMIT 1",
+                        (app, current["generation"]),
+                    ).fetchone()
+                    if pending:
+                        return self._plan(pending["id"])
+                # Shutdown must remain possible if the on-disk artifact is lost.
+                last = self.db.execute(
+                    "SELECT digest FROM plans WHERE app=? AND generation=? AND state='committed'",
+                    (app, current["generation"] - 1),
+                ).fetchone()
+                if not last:
+                    raise ValueError("missing deployment receipt")
+                digest = last["digest"]
+            elif count >= PLAN_CAPACITY:
+                raise ValueError("plan capacity reached")
+            else:
+                digest = artifact(app, version)["sha256"]
+            if count >= MAX_PLANS:
                 raise ValueError("plan capacity reached")
             pid = self.db.execute(
                 "INSERT INTO plans(app,action,generation,version,n,digest,fault,state) "
                 "VALUES(?,?,?,?,?,?,?,'preview')",
-                (app, action, current["generation"], version, limit, asset["sha256"], int(fault)),
+                (app, action, current["generation"], version, limit, digest, int(fault)),
             ).lastrowid
             self._event(app, "preview", f"plan {pid} for {action}")
             return self._plan(pid)
@@ -153,15 +181,23 @@ class Platform:
                 if current["generation"] != plan["generation"]:
                     return self._finish(plan, "stale", "preview again after state change")
                 self._finish(plan, "applying", "operator confirmed")
-            candidate = None
-            running = plan["action"] != "stop"
+                if plan["action"] == "stop":
+                    # No launch or validation is involved. An interrupted transaction
+                    # leaves the same preview available, including a reserved stop.
+                    self.db.execute(
+                        "UPDATE apps SET running=0,generation=generation+1 WHERE name=?", (app,)
+                    )
+                    self._event(app, "health", "stopped")
+                    receipt = self._finish(plan, "committed", f"stop v{plan['version']}")
+            if plan["action"] == "stop":
+                if app in self.live:
+                    self.live[app].close()
+                    del self.live[app]
+                return receipt
             try:
                 if artifact(app, plan["version"])["sha256"] != plan["digest"]:
                     raise ValueError("binding changed")
-                if running:
-                    candidate = self._candidate(
-                        app, plan["version"], plan["n"], bool(plan["fault"])
-                    )
+                candidate = self._candidate(app, plan["version"], plan["n"], bool(plan["fault"]))
             except (OSError, ValueError, Unavailable):
                 with self.db:
                     self._event(app, "health", "candidate failed")
@@ -176,22 +212,18 @@ class Platform:
             try:
                 with self.db:
                     self.db.execute(
-                        "UPDATE apps SET version=?, n=?, prior=?, prior_n=?, running=?, "
+                        "UPDATE apps SET version=?, n=?, prior=?, prior_n=?, running=1, "
                         "generation=generation+1 WHERE name=?",
-                        (plan["version"], plan["n"], *previous, int(running), app),
+                        (plan["version"], plan["n"], *previous, app),
                     )
-                    self._event(app, "health", "candidate verified" if running else "stopped")
+                    self._event(app, "health", "candidate verified")
                     receipt = self._finish(
                         plan, "committed", f"{plan['action']} v{plan['version']}"
                     )
             except BaseException:
-                if candidate:
-                    candidate.close()
+                candidate.close()
                 raise
-            if running:
-                self.live[app] = candidate
-            else:
-                self.live.pop(app, None)
+            self.live[app] = candidate
             if old:
                 old.close()
             return receipt
