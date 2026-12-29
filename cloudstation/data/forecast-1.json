@@ -1,0 +1,9 @@
+{
+  "app": "forecast",
+  "version": 1,
+  "route": "/sample",
+  "entries": [
+    "clear",
+    "light rain"
+  ]
+}

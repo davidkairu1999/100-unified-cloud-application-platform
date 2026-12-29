@@ -1,0 +1,9 @@
+{
+  "app": "catalog",
+  "version": 1,
+  "route": "/sample",
+  "entries": [
+    "marker",
+    "pencil"
+  ]
+}

@@ -1,0 +1,690 @@
+{
+  "status": "PASS",
+  "python": "3.12.2",
+  "platform": "macOS-26.7.4-arm64-arm-64bit",
+  "runtime_kind": "Two actual CLI control processes and supervised HTTP applications",
+  "checks": {
+    "registered_apps_and_artifacts": true,
+    "preview_without_side_effects": true,
+    "operator_confirmation_and_duplicate": true,
+    "two_healthy_services_and_real_routes": true,
+    "healthy_promotion": true,
+    "unhealthy_candidate_rejected": true,
+    "rollback_to_verified_version": true,
+    "controller_restart_and_reconciliation": true,
+    "receipt_replayed_after_restart": true,
+    "stopped_route_fails_closed": true,
+    "persisted_metrics_and_incidents": true
+  },
+  "cleanup": {
+    "controllers_exited": true,
+    "all_owned_services_reaped": true,
+    "temporary_control_data_removed": true
+  },
+  "observed_seconds": 0.9168910409789532,
+  "sessions": [
+    {
+      "children": [
+        62638,
+        62639,
+        62640,
+        62641,
+        62642
+      ],
+      "reaped": true,
+      "controller": 62637
+    },
+    {
+      "children": [
+        62649,
+        62654
+      ],
+      "reaped": true,
+      "controller": 62643
+    }
+  ],
+  "first_routes": [
+    {
+      "app": "catalog",
+      "version": 1,
+      "pid": 62638,
+      "sha256": "23ecb073f7c85b9357e608dfef939f23dc5298e1ec28f5688b310d683cd2b30b",
+      "items": [
+        "marker",
+        "pencil"
+      ]
+    },
+    {
+      "app": "forecast",
+      "version": 1,
+      "pid": 62639,
+      "sha256": "02cb757559ad8a8898901c644188f040b0b5e1c6e634a4cd6b76709978be4056",
+      "outlook": [
+        "clear"
+      ]
+    }
+  ],
+  "promotion": {
+    "app": "catalog",
+    "version": 2,
+    "pid": 62640,
+    "sha256": "cf992e1a5367917786e29960e3104e6f2062c1cb59d8f11e0fe2b90996729667",
+    "items": [
+      "marker",
+      "pencil",
+      "ruler"
+    ]
+  },
+  "after_restart": [
+    {
+      "app": "catalog",
+      "version": 1,
+      "pid": 62649,
+      "sha256": "23ecb073f7c85b9357e608dfef939f23dc5298e1ec28f5688b310d683cd2b30b",
+      "items": [
+        "marker",
+        "pencil"
+      ]
+    },
+    {
+      "app": "forecast",
+      "version": 1,
+      "pid": 62654,
+      "sha256": "02cb757559ad8a8898901c644188f040b0b5e1c6e634a4cd6b76709978be4056",
+      "outlook": [
+        "clear"
+      ]
+    }
+  ],
+  "latency_ms": [
+    0.000916,
+    8.509166,
+    8.8065,
+    9.572,
+    8.992167,
+    14.035791,
+    9.240833,
+    8.993291
+  ],
+  "final": {
+    "apps": {
+      "catalog": {
+        "name": "catalog",
+        "version": 1,
+        "n": 3,
+        "prior": 2,
+        "prior_n": 3,
+        "running": 0,
+        "generation": 4,
+        "requests": 6,
+        "errors": 1,
+        "observed": "stopped",
+        "observed_version": null,
+        "endpoint": null
+      },
+      "forecast": {
+        "name": "forecast",
+        "version": 1,
+        "n": 1,
+        "prior": null,
+        "prior_n": 3,
+        "running": 0,
+        "generation": 2,
+        "requests": 2,
+        "errors": 0,
+        "observed": "stopped",
+        "observed_version": null,
+        "endpoint": null
+      }
+    },
+    "plans": [
+      {
+        "id": 7,
+        "app": "forecast",
+        "action": "stop",
+        "generation": 1,
+        "version": 1,
+        "n": 1,
+        "digest": "02cb757559ad8a8898901c644188f040b0b5e1c6e634a4cd6b76709978be4056",
+        "fault": 0,
+        "state": "committed",
+        "reason": "stop v1",
+        "created": "2026-12-29 02:34:03"
+      },
+      {
+        "id": 6,
+        "app": "catalog",
+        "action": "stop",
+        "generation": 3,
+        "version": 1,
+        "n": 3,
+        "digest": "23ecb073f7c85b9357e608dfef939f23dc5298e1ec28f5688b310d683cd2b30b",
+        "fault": 0,
+        "state": "committed",
+        "reason": "stop v1",
+        "created": "2026-12-29 02:34:03"
+      },
+      {
+        "id": 5,
+        "app": "catalog",
+        "action": "rollback",
+        "generation": 2,
+        "version": 1,
+        "n": 3,
+        "digest": "23ecb073f7c85b9357e608dfef939f23dc5298e1ec28f5688b310d683cd2b30b",
+        "fault": 0,
+        "state": "committed",
+        "reason": "rollback v1",
+        "created": "2026-12-29 02:34:03"
+      },
+      {
+        "id": 4,
+        "app": "catalog",
+        "action": "deploy",
+        "generation": 2,
+        "version": 1,
+        "n": 3,
+        "digest": "23ecb073f7c85b9357e608dfef939f23dc5298e1ec28f5688b310d683cd2b30b",
+        "fault": 1,
+        "state": "rejected",
+        "reason": "candidate integrity or readiness failed",
+        "created": "2026-12-29 02:34:03"
+      },
+      {
+        "id": 3,
+        "app": "catalog",
+        "action": "deploy",
+        "generation": 1,
+        "version": 2,
+        "n": 3,
+        "digest": "cf992e1a5367917786e29960e3104e6f2062c1cb59d8f11e0fe2b90996729667",
+        "fault": 0,
+        "state": "committed",
+        "reason": "deploy v2",
+        "created": "2026-12-29 02:34:03"
+      },
+      {
+        "id": 2,
+        "app": "forecast",
+        "action": "deploy",
+        "generation": 0,
+        "version": 1,
+        "n": 1,
+        "digest": "02cb757559ad8a8898901c644188f040b0b5e1c6e634a4cd6b76709978be4056",
+        "fault": 0,
+        "state": "committed",
+        "reason": "deploy v1",
+        "created": "2026-12-29 02:34:03"
+      },
+      {
+        "id": 1,
+        "app": "catalog",
+        "action": "deploy",
+        "generation": 0,
+        "version": 1,
+        "n": 3,
+        "digest": "23ecb073f7c85b9357e608dfef939f23dc5298e1ec28f5688b310d683cd2b30b",
+        "fault": 0,
+        "state": "committed",
+        "reason": "deploy v1",
+        "created": "2026-12-29 02:34:03"
+      }
+    ],
+    "log": [
+      {
+        "id": 56,
+        "stamp": "2026-12-29 02:34:03",
+        "app": "forecast",
+        "kind": "health",
+        "detail": "stopped",
+        "ms": null
+      },
+      {
+        "id": 55,
+        "stamp": "2026-12-29 02:34:03",
+        "app": "catalog",
+        "kind": "health",
+        "detail": "stopped",
+        "ms": null
+      },
+      {
+        "id": 54,
+        "stamp": "2026-12-29 02:34:03",
+        "app": "catalog",
+        "kind": "incident",
+        "detail": "request unavailable",
+        "ms": null
+      },
+      {
+        "id": 53,
+        "stamp": "2026-12-29 02:34:03",
+        "app": "catalog",
+        "kind": "request",
+        "detail": "failed",
+        "ms": 0.000916
+      },
+      {
+        "id": 52,
+        "stamp": "2026-12-29 02:34:03",
+        "app": "forecast",
+        "kind": "operation",
+        "detail": "7 committed stop v1",
+        "ms": null
+      },
+      {
+        "id": 51,
+        "stamp": "2026-12-29 02:34:03",
+        "app": "forecast",
+        "kind": "health",
+        "detail": "stopped",
+        "ms": null
+      },
+      {
+        "id": 50,
+        "stamp": "2026-12-29 02:34:03",
+        "app": "forecast",
+        "kind": "operation",
+        "detail": "7 applying operator confirmed",
+        "ms": null
+      },
+      {
+        "id": 49,
+        "stamp": "2026-12-29 02:34:03",
+        "app": "forecast",
+        "kind": "preview",
+        "detail": "plan 7 for stop",
+        "ms": null
+      },
+      {
+        "id": 48,
+        "stamp": "2026-12-29 02:34:03",
+        "app": "catalog",
+        "kind": "operation",
+        "detail": "6 committed stop v1",
+        "ms": null
+      },
+      {
+        "id": 47,
+        "stamp": "2026-12-29 02:34:03",
+        "app": "catalog",
+        "kind": "health",
+        "detail": "stopped",
+        "ms": null
+      },
+      {
+        "id": 46,
+        "stamp": "2026-12-29 02:34:03",
+        "app": "catalog",
+        "kind": "operation",
+        "detail": "6 applying operator confirmed",
+        "ms": null
+      },
+      {
+        "id": 45,
+        "stamp": "2026-12-29 02:34:03",
+        "app": "catalog",
+        "kind": "preview",
+        "detail": "plan 6 for stop",
+        "ms": null
+      },
+      {
+        "id": 44,
+        "stamp": "2026-12-29 02:34:03",
+        "app": "forecast",
+        "kind": "health",
+        "detail": "healthy",
+        "ms": null
+      },
+      {
+        "id": 43,
+        "stamp": "2026-12-29 02:34:03",
+        "app": "catalog",
+        "kind": "health",
+        "detail": "healthy",
+        "ms": null
+      },
+      {
+        "id": 42,
+        "stamp": "2026-12-29 02:34:03",
+        "app": "forecast",
+        "kind": "request",
+        "detail": "ok",
+        "ms": 8.509166
+      },
+      {
+        "id": 41,
+        "stamp": "2026-12-29 02:34:03",
+        "app": "catalog",
+        "kind": "request",
+        "detail": "ok",
+        "ms": 8.8065
+      },
+      {
+        "id": 40,
+        "stamp": "2026-12-29 02:34:03",
+        "app": "forecast",
+        "kind": "health",
+        "detail": "healthy",
+        "ms": null
+      },
+      {
+        "id": 39,
+        "stamp": "2026-12-29 02:34:03",
+        "app": "catalog",
+        "kind": "health",
+        "detail": "healthy",
+        "ms": null
+      },
+      {
+        "id": 38,
+        "stamp": "2026-12-29 02:34:03",
+        "app": "forecast",
+        "kind": "health",
+        "detail": "restored verified target",
+        "ms": null
+      },
+      {
+        "id": 37,
+        "stamp": "2026-12-29 02:34:03",
+        "app": "catalog",
+        "kind": "health",
+        "detail": "restored verified target",
+        "ms": null
+      },
+      {
+        "id": 36,
+        "stamp": "2026-12-29 02:34:03",
+        "app": "forecast",
+        "kind": "health",
+        "detail": "healthy",
+        "ms": null
+      },
+      {
+        "id": 35,
+        "stamp": "2026-12-29 02:34:03",
+        "app": "catalog",
+        "kind": "health",
+        "detail": "healthy",
+        "ms": null
+      },
+      {
+        "id": 34,
+        "stamp": "2026-12-29 02:34:03",
+        "app": "catalog",
+        "kind": "request",
+        "detail": "ok",
+        "ms": 9.572
+      },
+      {
+        "id": 33,
+        "stamp": "2026-12-29 02:34:03",
+        "app": "catalog",
+        "kind": "operation",
+        "detail": "5 committed rollback v1",
+        "ms": null
+      },
+      {
+        "id": 32,
+        "stamp": "2026-12-29 02:34:03",
+        "app": "catalog",
+        "kind": "health",
+        "detail": "candidate verified",
+        "ms": null
+      },
+      {
+        "id": 31,
+        "stamp": "2026-12-29 02:34:03",
+        "app": "catalog",
+        "kind": "operation",
+        "detail": "5 applying operator confirmed",
+        "ms": null
+      },
+      {
+        "id": 30,
+        "stamp": "2026-12-29 02:34:03",
+        "app": "catalog",
+        "kind": "preview",
+        "detail": "plan 5 for rollback",
+        "ms": null
+      },
+      {
+        "id": 29,
+        "stamp": "2026-12-29 02:34:03",
+        "app": "forecast",
+        "kind": "health",
+        "detail": "healthy",
+        "ms": null
+      },
+      {
+        "id": 28,
+        "stamp": "2026-12-29 02:34:03",
+        "app": "catalog",
+        "kind": "health",
+        "detail": "healthy",
+        "ms": null
+      },
+      {
+        "id": 27,
+        "stamp": "2026-12-29 02:34:03",
+        "app": "catalog",
+        "kind": "request",
+        "detail": "ok",
+        "ms": 8.992167
+      },
+      {
+        "id": 26,
+        "stamp": "2026-12-29 02:34:03",
+        "app": "catalog",
+        "kind": "incident",
+        "detail": "candidate integrity or readiness failed",
+        "ms": null
+      },
+      {
+        "id": 25,
+        "stamp": "2026-12-29 02:34:03",
+        "app": "catalog",
+        "kind": "operation",
+        "detail": "4 rejected candidate integrity or readiness failed",
+        "ms": null
+      },
+      {
+        "id": 24,
+        "stamp": "2026-12-29 02:34:03",
+        "app": "catalog",
+        "kind": "health",
+        "detail": "candidate failed",
+        "ms": null
+      },
+      {
+        "id": 23,
+        "stamp": "2026-12-29 02:34:03",
+        "app": "catalog",
+        "kind": "operation",
+        "detail": "4 applying operator confirmed",
+        "ms": null
+      },
+      {
+        "id": 22,
+        "stamp": "2026-12-29 02:34:03",
+        "app": "catalog",
+        "kind": "preview",
+        "detail": "plan 4 for deploy",
+        "ms": null
+      },
+      {
+        "id": 21,
+        "stamp": "2026-12-29 02:34:03",
+        "app": "catalog",
+        "kind": "request",
+        "detail": "ok",
+        "ms": 14.035791
+      },
+      {
+        "id": 20,
+        "stamp": "2026-12-29 02:34:03",
+        "app": "catalog",
+        "kind": "operation",
+        "detail": "3 committed deploy v2",
+        "ms": null
+      },
+      {
+        "id": 19,
+        "stamp": "2026-12-29 02:34:03",
+        "app": "catalog",
+        "kind": "health",
+        "detail": "candidate verified",
+        "ms": null
+      },
+      {
+        "id": 18,
+        "stamp": "2026-12-29 02:34:03",
+        "app": "catalog",
+        "kind": "operation",
+        "detail": "3 applying operator confirmed",
+        "ms": null
+      },
+      {
+        "id": 17,
+        "stamp": "2026-12-29 02:34:03",
+        "app": "catalog",
+        "kind": "preview",
+        "detail": "plan 3 for deploy",
+        "ms": null
+      },
+      {
+        "id": 16,
+        "stamp": "2026-12-29 02:34:03",
+        "app": "forecast",
+        "kind": "health",
+        "detail": "healthy",
+        "ms": null
+      },
+      {
+        "id": 15,
+        "stamp": "2026-12-29 02:34:03",
+        "app": "catalog",
+        "kind": "health",
+        "detail": "healthy",
+        "ms": null
+      },
+      {
+        "id": 14,
+        "stamp": "2026-12-29 02:34:03",
+        "app": "forecast",
+        "kind": "request",
+        "detail": "ok",
+        "ms": 9.240833
+      },
+      {
+        "id": 13,
+        "stamp": "2026-12-29 02:34:03",
+        "app": "catalog",
+        "kind": "request",
+        "detail": "ok",
+        "ms": 8.993291
+      },
+      {
+        "id": 12,
+        "stamp": "2026-12-29 02:34:03",
+        "app": "forecast",
+        "kind": "operation",
+        "detail": "2 committed deploy v1",
+        "ms": null
+      },
+      {
+        "id": 11,
+        "stamp": "2026-12-29 02:34:03",
+        "app": "forecast",
+        "kind": "health",
+        "detail": "candidate verified",
+        "ms": null
+      },
+      {
+        "id": 10,
+        "stamp": "2026-12-29 02:34:03",
+        "app": "forecast",
+        "kind": "operation",
+        "detail": "2 applying operator confirmed",
+        "ms": null
+      },
+      {
+        "id": 9,
+        "stamp": "2026-12-29 02:34:03",
+        "app": "catalog",
+        "kind": "operation",
+        "detail": "1 committed deploy v1",
+        "ms": null
+      },
+      {
+        "id": 8,
+        "stamp": "2026-12-29 02:34:03",
+        "app": "catalog",
+        "kind": "health",
+        "detail": "candidate verified",
+        "ms": null
+      },
+      {
+        "id": 7,
+        "stamp": "2026-12-29 02:34:03",
+        "app": "catalog",
+        "kind": "operation",
+        "detail": "1 applying operator confirmed",
+        "ms": null
+      },
+      {
+        "id": 6,
+        "stamp": "2026-12-29 02:34:03",
+        "app": "forecast",
+        "kind": "health",
+        "detail": "stopped",
+        "ms": null
+      },
+      {
+        "id": 5,
+        "stamp": "2026-12-29 02:34:03",
+        "app": "catalog",
+        "kind": "health",
+        "detail": "stopped",
+        "ms": null
+      },
+      {
+        "id": 4,
+        "stamp": "2026-12-29 02:34:03",
+        "app": "forecast",
+        "kind": "preview",
+        "detail": "plan 2 for deploy",
+        "ms": null
+      },
+      {
+        "id": 3,
+        "stamp": "2026-12-29 02:34:03",
+        "app": "catalog",
+        "kind": "preview",
+        "detail": "plan 1 for deploy",
+        "ms": null
+      },
+      {
+        "id": 2,
+        "stamp": "2026-12-29 02:34:03",
+        "app": "forecast",
+        "kind": "health",
+        "detail": "stopped",
+        "ms": null
+      },
+      {
+        "id": 1,
+        "stamp": "2026-12-29 02:34:03",
+        "app": "catalog",
+        "kind": "health",
+        "detail": "stopped",
+        "ms": null
+      }
+    ],
+    "artifacts": {
+      "catalog-1.json": "23ecb073f7c85b9357e608dfef939f23dc5298e1ec28f5688b310d683cd2b30b",
+      "catalog-2.json": "cf992e1a5367917786e29960e3104e6f2062c1cb59d8f11e0fe2b90996729667",
+      "forecast-1.json": "02cb757559ad8a8898901c644188f040b0b5e1c6e634a4cd6b76709978be4056",
+      "forecast-2.json": "74a3fc83bf30c1a698ad0a6f89bbe1f35ec2c2f9dbbf8e106f4202493f917a39"
+    }
+  }
+}
